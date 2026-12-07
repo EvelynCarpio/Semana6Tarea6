@@ -1,0 +1,116 @@
+.dashboard-wrapper {
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.navbar {
+  background: #1e3a8a;
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.brand { font-size: 1.2rem; font-weight: 700; }
+.user-info { display: flex; align-items: center; gap: 1.2rem; font-size: 0.95rem; }
+
+.btn-logout, .btn-validar {
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-logout { background: #dc2626; padding: 0.5rem 1rem; }
+.btn-logout:hover { background: #b91c1c; }
+
+.btn-validar { background: #1e3a8a; padding: 0.65rem 1.2rem; margin-top: 1.5rem; }
+.btn-validar:hover { background: #172554; }
+
+.contenido { max-width: 600px; margin: 3rem auto; padding: 0 1rem; }
+
+.card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 { margin-top: 0; color: #1e3a8a; }
+.descripcion { color: #475569; line-height: 1.5; }
+code { background: #e2e8f0; padding: 0.15rem 0.4rem; border-radius: 4px; color: #0f172a; font-size: 0.88rem; }
+
+.estado-ok {
+  margin-top: 1.2rem;
+  padding: 0.75rem;
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.estado-error {
+  margin-top: 1.2rem;
+  padding: 0.75rem;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.dashboard-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenido {
+  flex: 1;
+}
+
+.tabla-contenedor {
+  margin: 1.25rem 0;
+}
+
+.tabla-usuarios {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla-usuarios th,
+.tabla-usuarios td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-usuarios th {
+  background-color: #f8fafc;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.badge-activo {
+  background-color: #dcfce7;
+  color: #166534;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.footer-sesion {
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  font-size: 0.88rem;
+}

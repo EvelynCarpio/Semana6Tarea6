@@ -1,0 +1,59 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <h2>Inicie Sesion / Logueo</h2>
+      <p>Ingrese sus credenciales</p>
+    </div>
+
+    @if (errorMensaje()) {
+      <div class="alerta-error" role="alert">
+        {{ errorMensaje() }}
+      </div>
+    }
+
+    @if (exitoMensaje()) {
+      <div class="alerta-exito" role="status">
+        {{ exitoMensaje() }}
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+      <div class="campo">
+        <label for="username">Usuario</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Ej: prueba"
+        />
+        @if (loginForm.controls.username.invalid && loginForm.controls.username.touched) {
+          <small class="texto-error">Nombre de usuario es obligatorio.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="contraseña"
+        />
+        @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+          <small class="texto-error">La contraseña debe tener mínimo 4 caracteres.</small>
+        }
+      </div>
+
+      <button type="submit" class="btn-ingresar" [disabled]="loginForm.invalid || cargando()">
+        {{ cargando() ? 'Cargando...' : 'Iniciar Sesión' }}
+      </button>
+
+      <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <button type="button" class="btn-registrar" (click)="crearUsuario()" [disabled]=" cargando()">
+        Registrar Usuario
+      </button>
+      </div>
+      
+    </form>
+  </div>
+</div>

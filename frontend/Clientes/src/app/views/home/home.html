@@ -1,0 +1,48 @@
+<div class="dashboard-wrapper">
+  <header class="navbar">
+    <span class="brand">Principal</span>
+    <div class="user-info">
+      <span>Usuario: <strong>{{ usuarioService.usuarioActual() }}</strong></span>
+      <button class="btn-logout" (click)="usuarioService.logout()">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <div class="card">
+      <h2>Bienvenido, {{ usuarioService.usuarioActual() }}</h2>
+
+      <div class="tabla-contenedor">
+        <table class="tabla-usuarios">
+          <thead>
+            <tr>
+              <th>Usuario Activo</th>
+              <th>Estado de Sesión</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>{{ usuarioService.usuarioActual() }}</strong></td>
+              <td><span class="badge-activo">Sesión Iniciada</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="acciones">
+        <button class="btn-validar" (click)="verificarEnBackend()">
+          Validar Sesión
+        </button>
+      </div>
+
+      @if (estadoMensaje()) {
+        <div [class]="esValida() ? 'estado-ok' : 'estado-error'">
+          {{ estadoMensaje() }}
+        </div>
+      }
+    </div>
+  </main>
+
+  <footer class="footer-sesion">
+    Usuario <code>localStorage</code>, esta sesión actualmente tiene cookies <code>HttpOnly</code>.
+  </footer>
+</div>
